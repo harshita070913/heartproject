@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #d43f3a;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+            color: #444;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #d43f3a;
+            outline: none;
+            box-shadow: 0 0 5px rgba(212,63,58,0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 40px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="icon">❤️</div>
+    <h2>Heart Disease Predictor</h2>
+    <p class="subtitle">Enter patient details to check risk</p>
+
+    <form method="post" action="{% url 'predict' %}">
+        {% csrf_token %}
+
+        <label>Age</label>
+        <input type="number" name="Age" required>
+
+        <label>Resting Blood Pressure</label>
+        <input type="number" name="RestingBP" required>
+
+        <label>Cholesterol</label>
+        <input type="number" name="Cholesterol" required>
+
+        <label>Fasting Blood Sugar</label>
+        <input type="number" name="FastingBS" required>
+
+        <label>Max Heart Rate</label>
+        <input type="number" name="MaxHR" required>
+
+        <label>Oldpeak</label>
+        <input type="number" name="Oldpeak" step="any" required>
+
+        <label>Sex (1=Male, 0=Female)</label>
+        <input type="number" name="Sex_M" required>
+
+        <label>ChestPainType_ATA</label>
+        <input type="number" name="ChestPainType_ATA" required>
+
+        <label>ChestPainType_NAP</label>
+        <input type="number" name="ChestPainType_NAP" required>
+
+        <label>ChestPainType_TA</label>
+        <input type="number" name="ChestPainType_TA" required>
+
+        <label>RestingECG_Normal</label>
+        <input type="number" name="RestingECG_Normal" required>
+
+        <label>RestingECG_ST</label>
+        <input type="number" name="RestingECG_ST" required>
+
+        <label>Exercise Angina</label>
+        <input type="number" name="ExerciseAngina_Y" required>
+
+        <label>ST_Slope_Flat</label>
+        <input type="number" name="ST_Slope_Flat" required>
+
+        <label>ST_Slope_Up</label>
+        <input type="number" name="ST_Slope_Up" required>
+
+        <button type="submit">🔍 Predict</button>
+    </form>
+</div>
+
+</body>
+</html>
